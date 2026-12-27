@@ -525,7 +525,11 @@ impl ParticipationRepository {
             eligible_members: counts.0 as u64,
             unique_participants: counts.1 as u64,
             total_submissions: counts.2 as u64,
-            participation_rate: (counts.0 > 0).then(|| counts.1 as f64 * 100.0 / counts.0 as f64),
+            participation_rate: if counts.0 > 0 {
+                Some(counts.1 as f64 * 100.0 / counts.0 as f64)
+            } else {
+                None
+            },
             average_score_percentage: counts.3,
             participants: rows
                 .into_iter()
